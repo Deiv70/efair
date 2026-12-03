@@ -1,0 +1,10 @@
+[package]
+name = "efair"
+description = "EFAIR command-line interface"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+efair-core = { path = "../efair-core" }

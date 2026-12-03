@@ -1,0 +1,8 @@
+version = 1
+## By Default:
+#include = "local-int/env.toml"
+
+[general]
+timeout_ms = 5000
+base_url = "https://api-int.example.com"
+api_version = "v2"

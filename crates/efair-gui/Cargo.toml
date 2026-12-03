@@ -1,0 +1,10 @@
+[package]
+name = "efair-gui"
+description = "EFAIR graphical interface"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+efair-core = { path = "../efair-core" }
+gpui = "0.2.2"

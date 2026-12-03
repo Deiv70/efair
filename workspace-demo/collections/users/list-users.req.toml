@@ -1,0 +1,14 @@
+version = 1
+name = "List users"
+method = "GET"
+url = "{{base_url}}/users"
+
+[query]
+page_size = "{{page_size}}"
+
+# Optional dataset: one iteration per CSV row, columns become variables.
+[iterate]
+dataset = "example.csv"
+
+[[assert]]
+status = 200

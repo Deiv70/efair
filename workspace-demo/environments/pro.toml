@@ -1,0 +1,9 @@
+version = 1
+
+[general]
+base_url = "https://api.example.com"
+api_version = "v2"
+timeout_ms = 10000
+
+[secrets]
+jwt = { env = "JWT" }

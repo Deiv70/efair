@@ -1,0 +1,7 @@
+[defaults]
+env = "int"
+
+[success]
+## By Default:
+#max_failures = 0            # fallos tolerados en total (0 = ninguno)
+ignore = ["list-users"]     # requests cuyos fallos no cuentan

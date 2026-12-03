@@ -1,0 +1,15 @@
+version = 1
+## By Default:
+#include = "int/env.toml"
+
+[general]
+timeout_ms = 5000
+base_url = "https://api-int.example.com"
+api_version = "v2"
+
+[variables]
+timestampFormat = "YYYY-MM-DD"
+
+# Secrets are never stored in the file: they are read from the OS environment.
+[secrets]
+jwt = { env = "JWT" }

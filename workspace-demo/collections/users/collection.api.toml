@@ -1,0 +1,13 @@
+version = 1
+name = "Users"
+
+# Applied to every request in the collection.
+[defaults]
+base_url = "{{base_url}}/{{api_version}}"
+headers = { Authorization = "Bearer {{jwt}}", Accept = "application/json" }
+
+[variables]
+page_size = 20
+
+# Execution order for `efair run users`. Omitted requests run alphabetically.
+order = ["list-users", "create-user"]

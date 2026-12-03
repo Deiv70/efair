@@ -1,0 +1,6 @@
+[package]
+name = "efair-core"
+description = "EFAIR shared model and execution engine"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true

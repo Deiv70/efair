@@ -1,0 +1,10 @@
+[defaults]
+env = "int"
+collections = [ "users" ]
+
+[scripts]
+test1 = { req = "users/create-user", prereq = "prereq.js", posreq = "posreq.js" }
+test2 = { req = "users/list-users", prereq = "prereq.js", posreq = "posreq.js" }
+
+[success]
+max_failures = 100

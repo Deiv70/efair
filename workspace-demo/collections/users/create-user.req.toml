@@ -1,0 +1,23 @@
+version = 1
+name = "Create user"
+method = "POST"
+url = "{{base_url}}/users"
+
+[headers]
+Content-Type = "application/json"
+
+[query]
+notify = "true"
+
+[body]
+type = "json"
+content = """
+{ "name": "{{name}}", "email": "{{email}}" }
+"""
+
+# Optional dataset: one iteration per CSV row, columns become variables.
+[iterate]
+dataset = "multicollection-example.csv"
+
+[[assert]]
+status = 201
