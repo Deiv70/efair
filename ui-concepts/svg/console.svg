@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="700" viewBox="0 0 1360 700" role="img" aria-labelledby="title desc">
+<title id="title">EFAIR Console view</title>
+<desc id="desc">EFAIR request editor with sidebar, response, and event console.</desc>
+<rect x="1" y="1" width="1358" height="698" rx="16" fill="#171d28" stroke="#354254"/>
+<rect x="1" y="1" width="54" height="698" rx="16" fill="#111722"/>
+<rect x="54" y="1" width="238" height="698" rx="0" fill="#1b2230"/>
+<line x1="54" y1="1" x2="54" y2="699" stroke="#354254" stroke-width="1"/>
+<line x1="292" y1="1" x2="292" y2="699" stroke="#354254" stroke-width="1"/>
+<text x="20" y="35" fill="#e0bafa" font-family="Arial, sans-serif" font-size="22" font-weight="700">E</text>
+<text x="20" y="88" fill="#a5b3c5" font-family="Arial, sans-serif" font-size="17" font-weight="400">▤</text>
+<text x="20" y="142" fill="#a5b3c5" font-family="Arial, sans-serif" font-size="17" font-weight="400">◫</text>
+<text x="20" y="196" fill="#a5b3c5" font-family="Arial, sans-serif" font-size="17" font-weight="400">⚙</text>
+<text x="77" y="34" fill="#8999af" font-family="Arial, sans-serif" font-size="11" font-weight="700">WORKSPACE / TIENDA</text>
+<text x="77" y="77" fill="#e1e9f4" font-family="Arial, sans-serif" font-size="13" font-weight="500">⌕  Buscar solicitud</text>
+<text x="78" y="116" fill="#9facbf" font-family="Arial, sans-serif" font-size="12" font-weight="400">⌄  users</text>
+<text x="77" y="148" fill="#ab9887" font-family="Consolas, 'Courier New', monospace" font-size="10" font-weight="700">OPTIONS</text>
+<text x="152" y="148" fill="#e1e9f4" font-family="Arial, sans-serif" font-size="12" font-weight="400">Allowed methods</text>
+<text x="77" y="183" fill="#7ea58c" font-family="Consolas, 'Courier New', monospace" font-size="10" font-weight="700">HEAD</text>
+<text x="152" y="183" fill="#e1e9f4" font-family="Arial, sans-serif" font-size="12" font-weight="400">Check users</text>
+<rect x="65" y="197" width="215" height="32" rx="8" fill="#3a3858"/>
+<text x="77" y="218" fill="#33fa89" font-family="Consolas, 'Courier New', monospace" font-size="10" font-weight="700">GET</text>
+<text x="152" y="218" fill="#e1e9f4" font-family="Arial, sans-serif" font-size="12" font-weight="700">List users</text>
+<text x="77" y="253" fill="#d8aafd" font-family="Consolas, 'Courier New', monospace" font-size="10" font-weight="700">POST</text>
+<text x="152" y="253" fill="#e1e9f4" font-family="Arial, sans-serif" font-size="12" font-weight="400">Create user</text>
+<text x="77" y="288" fill="#fbe26f" font-family="Consolas, 'Courier New', monospace" font-size="10" font-weight="700">PATCH</text>
+<text x="152" y="288" fill="#e1e9f4" font-family="Arial, sans-serif" font-size="12" font-weight="400">Edit user</text>
+<text x="77" y="323" fill="#fbae5b" font-family="Consolas, 'Courier New', monospace" font-size="10" font-weight="700">PUT</text>
+<text x="152" y="323" fill="#e1e9f4" font-family="Arial, sans-serif" font-size="12" font-weight="400">Replace user</text>
+<text x="77" y="358" fill="#fc797f" font-family="Consolas, 'Courier New', monospace" font-size="10" font-weight="700">DELETE</text>
+<text x="152" y="358" fill="#e1e9f4" font-family="Arial, sans-serif" font-size="12" font-weight="400">Delete user</text>
+<text x="77" y="393" fill="#8d9bb0" font-family="Consolas, 'Courier New', monospace" font-size="10" font-weight="700">CONNECT</text>
+<text x="152" y="393" fill="#e1e9f4" font-family="Arial, sans-serif" font-size="12" font-weight="400">Open tunnel</text>
+<text x="77" y="428" fill="#819fa7" font-family="Consolas, 'Courier New', monospace" font-size="10" font-weight="700">TRACE</text>
+<text x="152" y="428" fill="#e1e9f4" font-family="Arial, sans-serif" font-size="12" font-weight="400">Trace request</text>
+<text x="78" y="487" fill="#9facbf" font-family="Arial, sans-serif" font-size="12" font-weight="400">⌄  products</text>
+<text x="77" y="520" fill="#33fa89" font-family="Consolas, 'Courier New', monospace" font-size="10" font-weight="700">GET</text>
+<text x="152" y="520" fill="#e1e9f4" font-family="Arial, sans-serif" font-size="12" font-weight="400">List products</text>
+<line x1="292" y1="57" x2="1359" y2="57" stroke="#354254" stroke-width="1"/>
+<text x="316" y="35" fill="#e5ebf5" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="700">users / list-users</text>
+<rect x="1130" y="15" width="203" height="26" rx="6" fill="#39344e"/>
+<text x="1142" y="33" fill="#e0bafa" font-family="Consolas, 'Courier New', monospace" font-size="10" font-weight="600">● int   /   dataset: example.csv</text>
+<rect x="316" y="81" width="1017" height="48" rx="7" fill="none" stroke="#455368"/>
+<text x="330" y="111" fill="#33fa89" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="700">GET</text>
+<text x="372" y="111" fill="#dce5f2" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="400">{{base_url}}/users?page={{page}}</text>
+<rect x="1216" y="81" width="117" height="48" rx="0" fill="#dfbdf7"/>
+<text x="1241" y="111" fill="#29233b" font-family="Arial, sans-serif" font-size="12" font-weight="700">Enviar ▶</text>
+<line x1="292" y1="148" x2="1359" y2="148" stroke="#354254" stroke-width="1"/>
+<line x1="826" y1="148" x2="826" y2="522" stroke="#354254" stroke-width="1"/>
+<rect x="827" y="149" width="531" height="373" rx="0" fill="#1b2230"/>
+<text x="316" y="180" fill="#99adbf" font-family="Arial, sans-serif" font-size="11" font-weight="700">SOLICITUD</text>
+<text x="850" y="180" fill="#99adbf" font-family="Arial, sans-serif" font-size="11" font-weight="700">RESPUESTA</text>
+<rect x="1192" y="160" width="141" height="25" rx="6" fill="#254a3a"/>
+<text x="1202" y="177" fill="#70e1a3" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="700">200 OK · 184 ms</text>
+<text x="316" y="229" fill="#e0bafa" font-family="Arial, sans-serif" font-size="13" font-weight="700">Variables</text>
+<text x="411" y="229" fill="#aab7ca" font-family="Arial, sans-serif" font-size="13" font-weight="400">Headers</text>
+<text x="485" y="229" fill="#aab7ca" font-family="Arial, sans-serif" font-size="13" font-weight="400">Body</text>
+<text x="540" y="229" fill="#aab7ca" font-family="Arial, sans-serif" font-size="13" font-weight="400">Scripts</text>
+<line x1="316" y1="244" x2="800" y2="244" stroke="#354254" stroke-width="1"/>
+<line x1="316" y1="244" x2="386" y2="244" stroke="#e0bafa" stroke-width="2"/>
+<text x="850" y="229" fill="#e0bafa" font-family="Arial, sans-serif" font-size="13" font-weight="700">JSON</text>
+<text x="918" y="229" fill="#aab7ca" font-family="Arial, sans-serif" font-size="13" font-weight="400">Headers</text>
+<text x="996" y="229" fill="#aab7ca" font-family="Arial, sans-serif" font-size="13" font-weight="400">Raw</text>
+<line x1="850" y1="244" x2="1333" y2="244" stroke="#354254" stroke-width="1"/>
+<line x1="850" y1="244" x2="892" y2="244" stroke="#e0bafa" stroke-width="2"/>
+<text x="316" y="275" fill="#bfd1e8" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="400">01   page      = {{page}}</text>
+<text x="316" y="297" fill="#bfd1e8" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="400">02   page_size = {{page_size}}</text>
+<text x="316" y="319" fill="#bfd1e8" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="400">03   token     = ••••••••</text>
+<text x="316" y="365" fill="#99adbf" font-family="Arial, sans-serif" font-size="11" font-weight="700">PRIORIDAD / PAGE_SIZE</text>
+<text x="316" y="394" fill="#ced8e8" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="400">0 parameter</text>
+<text x="770" y="394" fill="#ced8e8" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="600">—</text>
+<line x1="316" y1="402" x2="800" y2="402" stroke="#34404f" stroke-width="1"/>
+<text x="316" y="420" fill="#ced8e8" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="400">1 fields</text>
+<text x="770" y="420" fill="#ced8e8" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="600">—</text>
+<line x1="316" y1="428" x2="800" y2="428" stroke="#34404f" stroke-width="1"/>
+<text x="316" y="446" fill="#ced8e8" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="400">2 secrets</text>
+<text x="770" y="446" fill="#ced8e8" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="600">—</text>
+<line x1="316" y1="454" x2="800" y2="454" stroke="#34404f" stroke-width="1"/>
+<text x="316" y="472" fill="#ced8e8" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="400">3 variables</text>
+<text x="770" y="472" fill="#e0bafa" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="600">50 ←</text>
+<line x1="316" y1="480" x2="800" y2="480" stroke="#34404f" stroke-width="1"/>
+<text x="316" y="498" fill="#ced8e8" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="400">4 placeholders</text>
+<text x="770" y="498" fill="#ced8e8" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="600">20</text>
+<line x1="316" y1="506" x2="800" y2="506" stroke="#34404f" stroke-width="1"/>
+<text x="850" y="277" fill="#b9d1ee" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="400">{</text>
+<text x="850" y="300" fill="#b9d1ee" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="400">  &quot;users&quot;: [</text>
+<text x="850" y="323" fill="#a8dfaa" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="400">    { &quot;id&quot;: 1, &quot;name&quot;: &quot;Ada&quot; },</text>
+<text x="850" y="346" fill="#a8dfaa" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="400">    { &quot;id&quot;: 2, &quot;name&quot;: &quot;Grace&quot; }</text>
+<text x="850" y="369" fill="#b9d1ee" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="400">  ],</text>
+<text x="850" y="392" fill="#b9d1ee" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="400">  &quot;total&quot;: 42</text>
+<text x="850" y="415" fill="#b9d1ee" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="400">}</text>
+<rect x="293" y="522" width="1066" height="177" rx="0" fill="#141b25"/>
+<line x1="292" y1="522" x2="1359" y2="522" stroke="#354254" stroke-width="1"/>
+<line x1="292" y1="569" x2="1359" y2="569" stroke="#2d3948" stroke-width="1"/>
+<text x="316" y="551" fill="#aab9cf" font-family="Arial, sans-serif" font-size="11" font-weight="700">CONSOLE</text>
+<rect x="1199" y="531" width="134" height="31" rx="8" fill="#1e2534" stroke="#47516b"/>
+<rect x="1202" y="534" width="66" height="25" rx="5" fill="#514164"/>
+<text x="1210" y="551" fill="#edd4ff" font-family="Arial, sans-serif" font-size="11" font-weight="700">Console</text>
+<text x="1281" y="551" fill="#9aa8bd" font-family="Arial, sans-serif" font-size="11" font-weight="400">Run</text>
+<text x="316" y="603" fill="#b6c3d5" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="400">✓ 14:32:08   Resolved 3 values from environment int</text>
+<text x="316" y="627" fill="#b6c3d5" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="400">✓ 14:32:08   GET /users?page=1   200 OK   184 ms</text>
+<text x="316" y="651" fill="#b6c3d5" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="400">✓ 14:32:08   Iteration 1/5 complete</text>
+</svg>

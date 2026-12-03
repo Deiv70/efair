@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="166" viewBox="0 0 1360 166" role="img" aria-labelledby="title desc">
+<title id="title">EFAIR HTTP status component previews</title>
+<desc id="desc">2XX success in green, 4XX request error in amber, 5XX server error in red, and other status codes in blue.</desc>
+<rect x="1" y="1" width="329" height="164" rx="12" fill="#1b2230" stroke="#3c465a"/>
+<text x="18" y="33" fill="#8ea0b8" font-family="Arial, sans-serif" font-size="11" font-weight="700">RESPUESTA</text>
+<rect x="210" y="17" width="105" height="26" rx="6" fill="#254a3a"/>
+<text x="218" y="35" fill="#70e1a3" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="700">200 OK</text>
+<text x="18" y="91" fill="#70e1a3" font-family="Consolas, 'Courier New', monospace" font-size="24" font-weight="700">2XX</text>
+<text x="112" y="89" fill="#d5dfec" font-family="Arial, sans-serif" font-size="13" font-weight="400">Éxito</text>
+<text x="18" y="130" fill="#8fa3b8" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="400">{ &quot;users&quot;: [...] }</text>
+<rect x="341" y="1" width="329" height="164" rx="12" fill="#1b2230" stroke="#3c465a"/>
+<text x="358" y="33" fill="#8ea0b8" font-family="Arial, sans-serif" font-size="11" font-weight="700">RESPUESTA</text>
+<rect x="550" y="17" width="105" height="26" rx="6" fill="#524126"/>
+<text x="558" y="35" fill="#f6cc73" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="700">404 Not Found</text>
+<text x="358" y="91" fill="#f6cc73" font-family="Consolas, 'Courier New', monospace" font-size="24" font-weight="700">4XX</text>
+<text x="452" y="89" fill="#d5dfec" font-family="Arial, sans-serif" font-size="13" font-weight="400">Error de solicitud</text>
+<text x="358" y="130" fill="#8fa3b8" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="400">{ &quot;error&quot;: &quot;Not found&quot; }</text>
+<rect x="681" y="1" width="329" height="164" rx="12" fill="#1b2230" stroke="#3c465a"/>
+<text x="698" y="33" fill="#8ea0b8" font-family="Arial, sans-serif" font-size="11" font-weight="700">RESPUESTA</text>
+<rect x="890" y="17" width="105" height="26" rx="6" fill="#542e3b"/>
+<text x="898" y="35" fill="#ff959c" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="700">503 Unavailable</text>
+<text x="698" y="91" fill="#ff959c" font-family="Consolas, 'Courier New', monospace" font-size="24" font-weight="700">5XX</text>
+<text x="792" y="89" fill="#d5dfec" font-family="Arial, sans-serif" font-size="13" font-weight="400">Error del servidor</text>
+<text x="698" y="130" fill="#8fa3b8" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="400">{ &quot;error&quot;: &quot;Unavailable&quot; }</text>
+<rect x="1021" y="1" width="329" height="164" rx="12" fill="#1b2230" stroke="#3c465a"/>
+<text x="1038" y="33" fill="#8ea0b8" font-family="Arial, sans-serif" font-size="11" font-weight="700">RESPUESTA</text>
+<rect x="1230" y="17" width="105" height="26" rx="6" fill="#2b405b"/>
+<text x="1238" y="35" fill="#9fc8f5" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="700">302 Found</text>
+<text x="1038" y="91" fill="#9fc8f5" font-family="Consolas, 'Courier New', monospace" font-size="24" font-weight="700">Otros</text>
+<text x="1132" y="89" fill="#d5dfec" font-family="Arial, sans-serif" font-size="13" font-weight="400">1XX y 3XX</text>
+<text x="1038" y="130" fill="#8fa3b8" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="400">Location: /users/</text>
+</svg>

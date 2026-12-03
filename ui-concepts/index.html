@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EFAIR · Galería de interfaz</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+    :root { font-family: 'DM Sans', sans-serif; color: #e9edf4; background: #10141b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button { font: inherit; cursor: pointer; }
+    .gallery-head { max-width: 1440px; margin: auto; padding: 48px 34px 30px; display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+    .eyebrow { color: #a4f0c0; font: 600 12px 'IBM Plex Mono', monospace; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { font-size: clamp(32px, 4vw, 52px); letter-spacing: -.05em; margin: 9px 0 0; line-height: 1.05; }
+    .gallery-head p { color: #a7b0be; max-width: 430px; line-height: 1.55; margin: 0; }
+    .gallery { max-width: 1440px; padding: 0 34px 70px; margin: auto; }
+    .design { margin: 0 0 58px; }
+    .design-title { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 16px; }
+    .design-title h2 { font-size: 24px; margin: 0; letter-spacing: -.035em; }
+    .design-title p { margin: 0; color: #9da8b7; font-size: 14px; }
+    .frame { height: 640px; overflow: hidden; border-radius: 17px; box-shadow: 0 24px 70px #0007; display: flex; border: 1px solid #ffffff25; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+    .muted { opacity: .58; }
+    .small { font-size: 12px; }
+    .label { font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+    .row { display: flex; align-items: center; }
+    .between { justify-content: space-between; }
+    .pill { border-radius: 7px; padding: 5px 8px; font: 600 11px 'IBM Plex Mono', monospace; white-space: nowrap; }
+    .method { color: hsl(146 95% 59%); font-weight: 700; }
+    .method.options { color: hsl(29 18% 60%); }
+    .method.head { color: hsl(142 18% 57%); }
+    .method.post { color: hsl(273 95% 83%); }
+    .method.patch { color: hsl(49 95% 71%); }
+    .method.put { color: hsl(31 95% 67%); }
+    .method.delete { color: hsl(357 95% 73%); }
+    .method.connect { color: hsl(216 18% 62%); }
+    .method.trace { color: hsl(193 18% 58%); }
+    .tree-item { padding: 10px 12px; border-radius: 8px; display: flex; align-items: center; gap: 9px; font-size: 13px; white-space: nowrap; }
+    .tree-item .method { font: 700 10px 'IBM Plex Mono', monospace; }
+    .tree-item.active { font-weight: 700; }
+    .tabs { display: flex; gap: 24px; border-bottom: 1px solid currentColor; border-color: #8884; font-size: 13px; }
+    .tabs span { padding: 12px 0; opacity: .57; white-space: nowrap; }
+    .tabs .selected { opacity: 1; font-weight: 700; border-bottom: 2px solid currentColor; }
+    .code { font: 12px/1.8 'IBM Plex Mono', monospace; white-space: pre-wrap; }
+    .code .key { color: #86c3ff; }
+    .code .str { color: #a8dfaa; }
+    .code .num { color: #e8ba86; }
+
+    /* C · console layout with the Taller theme */
+    .c { background: #171d28; color: #dce5f2; }
+    .c .rail { width: 54px; flex: none; background: #111722; border-right: 1px solid #313949; display: flex; align-items: center; flex-direction: column; padding: 17px 0; gap: 22px; color: #a5b3c5; }
+    .c .rail b { color: #e0bafa; font-size: 19px; }
+    .c .rail span { font-size: 18px; }
+    .c .sidebar { width: 238px; flex: none; border-right: 1px solid #313949; padding: 20px 11px; background: #1b2230; }
+    .c .sidebar .label { padding: 0 11px 16px; color: #8999af; }
+    .c .tree-item.active { background: #3a3858; color: #f3eafd; }
+    .c .folder { color: #9facbf; font-size: 12px; padding: 17px 12px 7px; }
+    .c .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .c .topbar { height: 58px; flex: none; border-bottom: 1px solid #313949; padding: 0 23px; }
+    .c .topbar .pill, .c .pane .pill { background: #39344e; color: #e0bafa; }
+    .c .command { margin: 24px 26px 17px; border: 1px solid #455368; border-radius: 8px; display: flex; align-items: center; height: 48px; font: 12px 'IBM Plex Mono', monospace; overflow: hidden; }
+    .c .command strong { color: hsl(146 95% 59%); padding: 0 14px; }
+    .c .command span { flex: 1; }
+    .c .command button { background: #dfbdf7; border: 0; color: #29233b; height: 100%; padding: 0 23px; font-weight: 700; }
+    .c .panes { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #313949; }
+    .c .pane { padding: 19px 23px; min-width: 0; overflow: hidden; }
+    .c .pane + .pane { border-left: 1px solid #313949; background: #1b2230; }
+    .c .pane .label { color: #99adbf; }
+    .c .tabs { margin-top: 14px; }
+    .c .tabs .selected { color: #e0bafa; }
+    .c .code { margin-top: 19px; color: #b6c3d5; }
+    .c .level { display: flex; justify-content: space-between; border-bottom: 1px solid #ffffff12; padding: 8px 0; font: 11px 'IBM Plex Mono', monospace; }
+    .c .level strong { color: #e0bafa; }
+    .expanded { height:700px; }
+    .c .bottom-panel { height:178px; flex:none; border-top:1px solid #354254; background:#141b25; }
+    .c .bottom-head { display:flex; align-items:center; justify-content:space-between; height:47px; padding:0 25px; border-bottom:1px solid #2d3948; }
+    .c .bottom-head .label { color:#aab9cf; }
+    .view-switch { display:flex; align-items:center; padding:3px; border:1px solid #47516b; border-radius:8px; background:#1e2534; font-size:12px; }
+    .view-switch button { padding:5px 13px; color:#9aa8bd; border:0; border-radius:5px; background:transparent; font-size:12px; }
+    .view-switch .on { background:#514164; color:#edd4ff; font-weight:700; }
+    .console-lines { padding:15px 25px; font:11px/2 'IBM Plex Mono',monospace; color:#b6c3d5; }
+    .console-lines span, .console-lines b { color:#67df9a; font-weight:600; }
+    .run-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:0; padding:24px 23px 15px; }
+    .run-step { min-width:0; position:relative; padding:0 12px; }
+    .run-step:after { content:''; position:absolute; top:14px; left:43px; right:-8px; height:2px; background:#46516a; }
+    .run-step:last-child:after { display:none; }
+    .step-dot { display:flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; border:1px solid #67728b; color:#8f9cb4; font:700 11px 'IBM Plex Mono',monospace; margin-bottom:11px; }
+    .run-step.done .step-dot { background:#315c49; border-color:#64ce91; color:#80e7a5; }
+    .run-step.current .step-dot { background:#544068; border-color:#d6aafb; color:#e4c4fc; }
+    .run-step strong { display:block; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .run-step small { display:block; color:#9dacbd; font:10px 'IBM Plex Mono',monospace; margin-top:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .http-status { display:inline-block; padding:5px 9px; border-radius:6px; font:700 11px 'IBM Plex Mono',monospace; white-space:nowrap; }
+    .http-status.status-2xx { color:#70e1a3; background:#254a3a; }
+    .http-status.status-4xx { color:#f6cc73; background:#524126; }
+    .http-status.status-5xx { color:#ff959c; background:#542e3b; }
+    .http-status.status-other { color:#9fc8f5; background:#2b405b; }
+    .status-section { margin:0 0 42px; }
+    .status-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+    .status-card { min-width:0; padding:17px; border:1px solid #3c465a; border-radius:12px; background:#1b2230; }
+    .status-card .label { color:#8ea0b8; }
+    .status-line { display:flex; align-items:baseline; gap:9px; margin:23px 0 15px; color:#d5dfec; font-size:13px; }
+    .status-code { font:700 24px 'IBM Plex Mono',monospace; }
+    .status-code.status-2xx { color:#70e1a3; }
+    .status-code.status-4xx { color:#f6cc73; }
+    .status-code.status-5xx { color:#ff959c; }
+    .status-code.status-other { color:#9fc8f5; }
+    .status-card .code { color:#8fa3b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .svg-assets { margin: 18px 0 42px; }
+    .svg-assets-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .svg-assets a { display: block; color: #dce5f2; text-decoration: none; background: #1b2230; border: 1px solid #3c465a; border-radius: 12px; overflow: hidden; }
+    .svg-assets img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #171d28; }
+    .svg-assets span { display: block; padding: 12px 15px; font-size: 13px; font-weight: 700; }
+    @media (max-width:900px) { .status-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:900px) { .svg-assets-grid { grid-template-columns:1fr; } }
+    @media (max-width:600px) { .status-grid { grid-template-columns:1fr; } }
+    @media (max-width: 950px) { .gallery-head { display: block; } .gallery-head p { margin-top: 16px; } .frame { overflow-x: auto; } .frame > * { min-height: 640px; } .c .main { min-width: 650px; } }
+    @media (max-width: 600px) { .gallery, .gallery-head { padding-left: 16px; padding-right: 16px; } .design-title { display: block; } .design-title p { margin-top: 5px; } .frame { height: 580px; } }
+  </style>
+</head>
+<body>
+  <header class="gallery-head">
+    <div><div class="eyebrow">EFAIR / interfaz nativa</div><h1>Diseño 01 · Console y Run</h1></div>
+    <p>Dos vistas del mismo diseño para explorar la consola, los pasos de ejecución y la lectura de estados HTTP.</p>
+  </header>
+  <main class="gallery">
+<section class="design" aria-labelledby="console-title">
+      <div class="design-title"><h2 id="console-title">01 · Console</h2><p>Solicitud y respuesta con la consola de eventos</p></div>
+      <div class="frame c expanded"><nav class="rail" aria-label="Secciones"><b>E</b><span>▤</span><span>◫</span><span>⚙</span></nav><aside class="sidebar"><div class="label">Workspace / tienda</div><div class="tree-item">⌕ &nbsp; Buscar solicitud</div><div class="folder">⌄ &nbsp; users</div><div class="tree-item"><span class="method options">OPTIONS</span> Allowed methods</div><div class="tree-item"><span class="method head">HEAD</span> Check users</div><div class="tree-item active"><span class="method">GET</span> List users</div><div class="tree-item"><span class="method post">POST</span> Create user</div><div class="tree-item"><span class="method patch">PATCH</span> Edit user</div><div class="tree-item"><span class="method put">PUT</span> Replace user</div><div class="tree-item"><span class="method delete">DELETE</span> Delete user</div><div class="tree-item"><span class="method connect">CONNECT</span> Open tunnel</div><div class="tree-item"><span class="method trace">TRACE</span> Trace request</div><div class="folder">⌄ &nbsp; products</div><div class="tree-item"><span class="method">GET</span> List products</div></aside><div class="main"><div class="topbar row between"><strong class="mono">users / list-users</strong><span class="pill">● int &nbsp; / &nbsp; dataset: example.csv</span></div><div class="command"><strong>GET</strong><span>{{base_url}}/users?page={{page}}</span><button>Enviar ▶</button></div><div class="panes"><div class="pane"><div class="label">Solicitud</div><div class="tabs"><span class="selected">Variables</span><span>Headers</span><span>Body</span><span>Scripts</span></div><div class="code"><span class="muted">01</span> &nbsp; page &nbsp;&nbsp;&nbsp;&nbsp; = {{page}}
+<span class="muted">02</span> &nbsp; page_size = {{page_size}}
+<span class="muted">03</span> &nbsp; token &nbsp;&nbsp;&nbsp; = ••••••••</div><div class="label" style="margin-top:34px">Prioridad / page_size</div><div class="level"><span>0 parameter</span><span>—</span></div><div class="level"><span>1 fields</span><span>—</span></div><div class="level"><span>2 secrets</span><span>—</span></div><div class="level"><span>3 variables</span><strong>50 ←</strong></div><div class="level"><span>4 placeholders</span><span>20</span></div></div><div class="pane"><div class="row between"><div class="label">Respuesta</div><span class="http-status status-2xx">200 OK · 184 ms</span></div><div class="tabs"><span class="selected">JSON</span><span>Headers</span><span>Raw</span></div><div class="code">{
+  <span class="key">"users"</span>: [
+    { <span class="key">"id"</span>: <span class="num">1</span>, <span class="key">"name"</span>: <span class="str">"Ada"</span> },
+    { <span class="key">"id"</span>: <span class="num">2</span>, <span class="key">"name"</span>: <span class="str">"Grace"</span> }
+  ],
+  <span class="key">"total"</span>: <span class="num">42</span>
+}</div></div></div><div class="bottom-panel"><div class="bottom-head"><div class="label">Console</div><div class="view-switch" aria-label="Vista del panel"><button type="button" class="on" data-view="console" aria-pressed="true">Console</button><button type="button" data-view="run" aria-pressed="false">Run</button></div></div><div class="console-lines"><span>✓</span> 14:32:08 &nbsp; Resolved 3 values from environment int<br><span>✓</span> 14:32:08 &nbsp; GET /users?page=1 &nbsp; <b>200 OK</b> &nbsp; 184 ms<br><span>✓</span> 14:32:08 &nbsp; Iteration 1/5 complete</div></div></div></div>
+    </section>
+<section class="design" aria-labelledby="run-title">
+      <div class="design-title"><h2 id="run-title">01 · Run</h2><p>La misma interfaz con los pasos de ejecución en horizontal</p></div>
+      <div class="frame c expanded"><nav class="rail" aria-label="Secciones"><b>E</b><span>▤</span><span>◫</span><span>⚙</span></nav><aside class="sidebar"><div class="label">Workspace / tienda</div><div class="tree-item">⌕ &nbsp; Buscar solicitud</div><div class="folder">⌄ &nbsp; users</div><div class="tree-item"><span class="method options">OPTIONS</span> Allowed methods</div><div class="tree-item"><span class="method head">HEAD</span> Check users</div><div class="tree-item active"><span class="method">GET</span> List users</div><div class="tree-item"><span class="method post">POST</span> Create user</div><div class="tree-item"><span class="method patch">PATCH</span> Edit user</div><div class="tree-item"><span class="method put">PUT</span> Replace user</div><div class="tree-item"><span class="method delete">DELETE</span> Delete user</div><div class="tree-item"><span class="method connect">CONNECT</span> Open tunnel</div><div class="tree-item"><span class="method trace">TRACE</span> Trace request</div><div class="folder">⌄ &nbsp; products</div><div class="tree-item"><span class="method">GET</span> List products</div></aside><div class="main"><div class="topbar row between"><strong class="mono">users / list-users</strong><span class="pill">● int &nbsp; / &nbsp; dataset: example.csv</span></div><div class="command"><strong>GET</strong><span>{{base_url}}/users?page={{page}}</span><button>Enviar ▶</button></div><div class="panes"><div class="pane"><div class="label">Solicitud</div><div class="tabs"><span class="selected">Variables</span><span>Headers</span><span>Body</span><span>Scripts</span></div><div class="code"><span class="muted">01</span> &nbsp; page &nbsp;&nbsp;&nbsp;&nbsp; = {{page}}
+<span class="muted">02</span> &nbsp; page_size = {{page_size}}
+<span class="muted">03</span> &nbsp; token &nbsp;&nbsp;&nbsp; = ••••••••</div><div class="label" style="margin-top:34px">Prioridad / page_size</div><div class="level"><span>0 parameter</span><span>—</span></div><div class="level"><span>1 fields</span><span>—</span></div><div class="level"><span>2 secrets</span><span>—</span></div><div class="level"><span>3 variables</span><strong>50 ←</strong></div><div class="level"><span>4 placeholders</span><span>20</span></div></div><div class="pane"><div class="row between"><div class="label">Respuesta</div><span class="http-status status-2xx">200 OK · 184 ms</span></div><div class="tabs"><span class="selected">JSON</span><span>Headers</span><span>Raw</span></div><div class="code">{
+  <span class="key">"users"</span>: [
+    { <span class="key">"id"</span>: <span class="num">1</span>, <span class="key">"name"</span>: <span class="str">"Ada"</span> },
+    { <span class="key">"id"</span>: <span class="num">2</span>, <span class="key">"name"</span>: <span class="str">"Grace"</span> }
+  ],
+  <span class="key">"total"</span>: <span class="num">42</span>
+}</div></div></div><div class="bottom-panel"><div class="bottom-head"><div class="label">Run · smoke-test / iteration 1 of 5</div><div class="view-switch" aria-label="Vista del panel"><button type="button" data-view="console" aria-pressed="false">Console</button><button type="button" class="on" data-view="run" aria-pressed="true">Run</button></div></div><div class="run-steps"><div class="run-step done"><span class="step-dot">✓</span><strong>Prepare environment</strong><small>int · resolved</small></div><div class="run-step current"><span class="step-dot">✓</span><strong>List users</strong><small>GET · 200 OK · 184 ms</small></div><div class="run-step"><span class="step-dot">3</span><strong>Create user</strong><small>POST · pending</small></div><div class="run-step"><span class="step-dot">4</span><strong>List products</strong><small>GET · pending</small></div></div></div></div></div>
+    </section>
+    <section class="status-section" aria-labelledby="status-title">
+      <div class="design-title"><h2 id="status-title">Estados HTTP · componente</h2><p>Previews compactas de las cuatro categorías de respuesta</p></div>
+      <div class="status-grid">
+        <article class="status-card"><div class="row between"><span class="label">Respuesta</span><span class="http-status status-2xx">200 OK</span></div><div class="status-line"><span class="status-code status-2xx">2XX</span><span>Éxito</span></div><div class="code">{ "users": [...] }</div></article>
+        <article class="status-card"><div class="row between"><span class="label">Respuesta</span><span class="http-status status-4xx">404 Not Found</span></div><div class="status-line"><span class="status-code status-4xx">4XX</span><span>Error de solicitud</span></div><div class="code">{ "error": "Not found" }</div></article>
+        <article class="status-card"><div class="row between"><span class="label">Respuesta</span><span class="http-status status-5xx">503 Unavailable</span></div><div class="status-line"><span class="status-code status-5xx">5XX</span><span>Error del servidor</span></div><div class="code">{ "error": "Unavailable" }</div></article>
+        <article class="status-card"><div class="row between"><span class="label">Respuesta</span><span class="http-status status-other">302 Found</span></div><div class="status-line"><span class="status-code status-other">Otros</span><span>1XX y 3XX</span></div><div class="code">Location: /users/</div></article>
+      </div>
+    </section>
+
+    <section class="svg-assets" aria-labelledby="svg-assets-title">
+      <div class="design-title"><h2 id="svg-assets-title">Vistas SVG</h2><p>Versiones vectoriales de los dos paneles y los estados HTTP</p></div>
+      <div class="svg-assets-grid">
+        <a href="svg/console.svg"><img src="svg/console.svg" alt="Vista Console del diseño 01" loading="lazy"><span>Console ↗</span></a>
+        <a href="svg/run.svg"><img src="svg/run.svg" alt="Vista Run del diseño 01" loading="lazy"><span>Run ↗</span></a>
+        <a href="svg/http-status-previews.svg"><img src="svg/http-status-previews.svg" alt="Cuatro estados HTTP con sus colores" loading="lazy"><span>Estados HTTP ↗</span></a>
+      </div>
+    </section>
+  </main>
+  <script>
+    const panels = [...document.querySelectorAll('.bottom-panel')];
+    const views = {
+      console: panels[0].innerHTML,
+      run: panels[1].innerHTML
+    };
+
+    document.querySelectorAll('.frame.c').forEach((frame) => {
+      frame.addEventListener('click', (event) => {
+        const button = event.target.closest('.view-switch button');
+        if (!button) return;
+        frame.querySelector('.bottom-panel').innerHTML = views[button.dataset.view];
+      });
+    });
+  </script></body>
+</html>
