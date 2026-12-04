@@ -27,6 +27,8 @@ For example, a collection can declare `page_size = 20` as a placeholder. An envi
 
 The [UI concepts](ui-concepts/index.html) show two views of the selected desktop design. A narrow icon rail and collection tree sit beside request and response panels. The lower panel switches between **Console**, which shows events, and **Run**, which lays out execution steps horizontally. A dark blue workspace keeps the content readable, while violet identifies selected controls and primary actions.
 
+The first native GPUI implementation is available with `cargo run -p efair-gui`. It includes the request tree, method colors, request and response tabs, the Console/Run switch, and HTTP status color previews. The displayed requests and response are sample data. The Send button reports that HTTP execution is not yet connected to the shared engine.
+
 ![Console view of the selected design](ui-concepts/svg/console.svg)
 
 ![Run view of the selected design](ui-concepts/svg/run.svg)
