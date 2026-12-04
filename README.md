@@ -4,6 +4,24 @@ Environment-First API Invoker in Rust
 
 **Start an EFAIR. Divorce if you fall in love.**
 
+## Visual design
+
+The [UI concepts](ui-concepts/index.html) show two views of the selected desktop design. A narrow icon rail and collection tree sit beside request and response panels. The lower panel switches between **Console**, which shows events, and **Run**, which lays out execution steps horizontally. A dark blue workspace keeps the content readable, while violet identifies selected controls and primary actions.
+
+The first native GPUI implementation is available with `cargo run -p efair-gui`. It includes the request tree, method colors, request and response tabs, the Console/Run switch, and HTTP status color previews. The displayed requests and response are sample data. The Send button reports that HTTP execution is not yet connected to the shared engine.
+
+![Console view of the selected design](ui-concepts/svg/console.svg)
+
+![Run view of the selected design](ui-concepts/svg/run.svg)
+
+![HTTP method colors in sidebar order](ui-concepts/svg/http-method-palette.svg)
+
+The sidebar lists methods in this order: `OPTIONS`, `HEAD`, `GET`, `POST`, `PATCH`, `PUT`, `DELETE`, `CONNECT`, `TRACE`. This places the five primary request methods together in the center. `GET` is vivid green, `POST` violet, `PATCH` yellow, `PUT` orange, and `DELETE` red. Their HSL saturation is **95%**. The surrounding methods use distinct, quieter hues at **18%** saturation. `OPTIONS` is pale brown, `HEAD` muted green, `CONNECT` blue, and `TRACE` blue-green. Hue and lightness vary so each method remains identifiable against the dark sidebar. Method colors stay separate from the violet interface accent.
+
+Response status codes use a separate palette in the response panel and Console. **2XX** is green for success, **4XX** is amber for a request error, **5XX** is red for a server error, and **other responses** such as 1XX and 3XX are blue. The UI concepts include compact previews of all four states.
+
+![HTTP response status previews](ui-concepts/svg/http-status-previews.svg)
+
 ## Levels
 
 Levels are at the core of EFAIR. Other REST clients pile up scopes that overlap in different ways, and it is hard to tell where a value really comes from. In EFAIR every `{{name}}` is resolved through **one fixed list of five levels**, and the first level that defines the name wins.
@@ -22,24 +40,6 @@ For example, a collection can declare `page_size = 20` as a placeholder. An envi
 - The environment's `[general]` settings, called properties, are not a level: their names are reserved, so they never compete with the others.
 - A name that no level defines is an error, never an empty string.
 - A value written in plain text can never silently replace a secret.
-
-## Visual design
-
-The [UI concepts](ui-concepts/index.html) show two views of the selected desktop design. A narrow icon rail and collection tree sit beside request and response panels. The lower panel switches between **Console**, which shows events, and **Run**, which lays out execution steps horizontally. A dark blue workspace keeps the content readable, while violet identifies selected controls and primary actions.
-
-The first native GPUI implementation is available with `cargo run -p efair-gui`. It includes the request tree, method colors, request and response tabs, the Console/Run switch, and HTTP status color previews. The displayed requests and response are sample data. The Send button reports that HTTP execution is not yet connected to the shared engine.
-
-![Console view of the selected design](ui-concepts/svg/console.svg)
-
-![Run view of the selected design](ui-concepts/svg/run.svg)
-
-![HTTP method colors in sidebar order](ui-concepts/svg/http-method-palette.svg)
-
-The sidebar lists methods in this order: `OPTIONS`, `HEAD`, `GET`, `POST`, `PATCH`, `PUT`, `DELETE`, `CONNECT`, `TRACE`. This places the five primary request methods together in the center. `GET` is vivid green, `POST` violet, `PATCH` yellow, `PUT` orange, and `DELETE` red. Their HSL saturation is **95%**. The surrounding methods use distinct, quieter hues at **18%** saturation. `OPTIONS` is pale brown, `HEAD` muted green, `CONNECT` blue, and `TRACE` blue-green. Hue and lightness vary so each method remains identifiable against the dark sidebar. Method colors stay separate from the violet interface accent.
-
-Response status codes use a separate palette in the response panel and Console. **2XX** is green for success, **4XX** is amber for a request error, **5XX** is red for a server error, and **other responses** such as 1XX and 3XX are blue. The UI concepts include compact previews of all four states.
-
-![HTTP response status previews](ui-concepts/svg/http-status-previews.svg)
 
 ## Guidelines
 
@@ -60,3 +60,27 @@ Response status codes use a separate palette in the response panel and Console. 
 - **Empty and blank secrets:** A secret that is found but empty or blank produces a warning. Use `--error-on-empty` and `--error-on-blank` to turn those warnings into errors.
 
 EFAIR is currently in development. These guidelines describe its intended capabilities.
+
+## Build / Package
+
+### Windows x64
+
+Install the stable Rust toolchain for `x86_64-pc-windows-msvc` and the MSVC C++ build tools with a Windows SDK. Run the following commands in PowerShell from the repository root:
+
+```powershell
+cargo build --release --locked -p efair -p efair-gui
+```
+
+This creates `target\release\efair.exe` (CLI and GUI launcher) and `target\release\efair-gui.exe` (native GPUI app). The GUI executable uses the Windows graphical subsystem, so opening it directly does not also open a console. Keep both executables in the same directory if you want `efair gui` or `efair --gui` to work.
+
+To create the standalone executables and ZIP in `release`, close any running `efair-gui.exe` from that directory first, then run:
+
+```powershell
+New-Item -ItemType Directory -Path release -Force | Out-Null
+Copy-Item target\release\efair.exe release\efair.exe -Force
+Copy-Item target\release\efair-gui.exe release\efair-gui.exe -Force
+Compress-Archive -Path release\efair.exe,release\efair-gui.exe,README.md,LICENSE `
+  -DestinationPath release\efair-windows-x64.zip -Force
+```
+
+The ZIP contains both executables, this README, and the license. Extract it before running `efair.exe gui`, or launch `efair-gui.exe` directly. The CLI currently has no request execution implementation; the GUI displays sample data while its HTTP engine is being built.
